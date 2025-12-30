@@ -1,0 +1,78 @@
+
+apply plugin: 'com.android.application'
+apply plugin: 'com.chaquo.python'  // Chaquopy plugin
+
+android {
+  namespace "com.SoftRetail.attendance"
+  compileSdk rootProject.ext.compileSdkVersion
+
+  defaultConfig {
+    applicationId "com.SoftRetail.attendance" 
+    minSdkVersion rootProject.ext.minSdkVersion
+    targetSdkVersion rootProject.ext.targetSdkVersion
+    versionCode 1
+    versionName "1.0"
+    testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+  
+    // Chaquopy configuration
+    python {
+      buildPython "C:/Users/HP/AppData/Local/Programs/Python/Python310/python.exe" // ✅ Your Python path
+      pip {
+install "flask" 
+install "flask-cors" 
+install "numpy==1.19.5"
+install "pillow" 
+install "requests" 
+install "pytz" 
+install "simple-salesforce"
+install "tflite-runtime"
+install "opencv-python"
+      }
+    }
+
+    ndk {
+      abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+    }
+  
+
+ 
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+      proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+    }
+  }
+}
+
+repositories {
+  flatDir {
+    dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+  }
+  maven { url "https://chaquo.com/maven" }
+}
+
+dependencies {
+  implementation fileTree(include: ['*.jar'], dir: 'libs')
+  implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+  implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+  implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+  implementation project(':capacitor-android')
+  implementation project(':capacitor-cordova-android-plugins')
+
+  testImplementation "junit:junit:$junitVersion"
+  androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+  androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+  def servicesJSON = file('google-services.json')
+  if (servicesJSON.text) {
+    apply plugin: 'com.google.gms.google-services'
+  }
+} catch(Exception e) {
+  logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

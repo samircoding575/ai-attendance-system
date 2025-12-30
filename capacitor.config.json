@@ -1,0 +1,14 @@
+{
+  "appId": "com.SoftRetail.attendance",
+  "appName": "AttendanceApp",
+  "webDir": "build",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "assets": {
+      "fileExtensions": ["bin"]
+    }
+  }
+}
